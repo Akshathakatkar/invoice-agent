@@ -3,12 +3,12 @@ import uuid
 import streamlit as st
 from langgraph.types import Command
 from dotenv import load_dotenv
+load_dotenv()
 
 from invoice_agent.agent import build_agent
 from invoice_agent.extraction import extract_text_from_pdf
 from invoice_agent.observability import new_trace_id
 
-load_dotenv()
 
 CORRECT_SAMPLE = """Vendor: ChipWorks Semiconductors
 Invoice Number: INV-501

@@ -25,7 +25,7 @@ class AgentState(TypedDict, total=False):
 
 def extract_node(state: AgentState) -> AgentState:
     invoice = extract_invoice(state["invoice_text"])
-    log_step(state.get("trace_id","no-tarce"),"extract",
+    log_step(state.get("trace_id","no-trace"),"extract",
               f"{invoice.invoice_number} from {invoice.vendor_name},{len(invoice.items)} items")
     return {"invoice": invoice, "step_log": [f"Extracted invoice {invoice.invoice_number} from {invoice.vendor_name}"]}
 
